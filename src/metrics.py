@@ -6,7 +6,7 @@ from .backtest import C
 
 CAPITAL = 10_000_000
 
-def daily_pnl(trades, combos):
+def daily_pnl(trades, combos, start='2021-01-01', end='2025-12-31'):
     """Gross P&L and cost per day, summed over all trades."""
     rows = []
     for t in trades.itertuples():
@@ -24,7 +24,7 @@ def daily_pnl(trades, combos):
 
     # Days with no trade still count (as 0) in the mean and the volatility
     cal = pd.concat([df['date'] for df in combos.values()]).drop_duplicates().sort_values()
-    cal = cal[(cal >= '2021-01-01') & (cal <= '2025-12-31')]
+    cal = cal[(cal >= start) & (cal <= end)]
     daily = daily.reindex(cal).fillna(0)
     daily['net'] = daily['gross'] - daily['cost']
     return daily
